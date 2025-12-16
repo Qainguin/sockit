@@ -43,7 +43,9 @@
 					socket = new WebSocket(url);
 					socket.onmessage = (e: MessageEvent) => {
 						if (typeof e.data === 'string') messages.push({ type: 'recv', content: e.data });
-						else messages.push({ type: 'recv', content: `[Binary] ${e.data.byteLength} bytes` });
+						else if (e.data instanceof Blob) {
+							messages.push({ type: 'recv', content: `[Binary] ${e.data.size} bytes` });
+						}
 					};
 					socket.onclose = () => {
 						socket = undefined;
